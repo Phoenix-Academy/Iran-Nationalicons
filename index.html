@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سازندگان ایران | دانشنامه تصویری</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2430;
+      --muted: #667085;
+      --paper: #fffaf0;
+      --surface: #ffffff;
+      --line: #d8dee8;
+      --teal: #007c89;
+      --rose: #c43d5b;
+      --gold: #d99a1e;
+      --blue: #315fbe;
+      --green: #2f7d50;
+      --shadow: 0 18px 45px rgba(29, 36, 48, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(135deg, rgba(0, 124, 137, 0.09), transparent 34%),
+        linear-gradient(315deg, rgba(196, 61, 91, 0.08), transparent 36%),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 24px;
+      align-items: stretch;
+      min-height: 280px;
+      padding: 28px 0 18px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(2rem, 5vw, 4.25rem);
+      line-height: 1.15;
+    }
+
+    .lead {
+      max-width: 710px;
+      margin: 18px 0 0;
+      color: #3b4351;
+      font-size: 1.08rem;
+    }
+
+    .hero-board {
+      position: relative;
+      min-height: 260px;
+      overflow: hidden;
+      border: 1px solid rgba(29, 36, 48, 0.12);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(217, 154, 30, 0.26) 0 12%, transparent 13%),
+        linear-gradient(145deg, #f8fbff, #ffffff 44%, #f6f1e5);
+      box-shadow: var(--shadow);
+    }
+
+    .mini-card {
+      position: absolute;
+      width: 132px;
+      min-height: 150px;
+      padding: 14px;
+      border: 1px solid rgba(29, 36, 48, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 28px rgba(29, 36, 48, 0.13);
+    }
+
+    .mini-card:nth-child(1) {
+      top: 24px;
+      right: 24px;
+      border-top: 5px solid var(--teal);
+    }
+
+    .mini-card:nth-child(2) {
+      bottom: 28px;
+      right: 110px;
+      border-top: 5px solid var(--rose);
+    }
+
+    .mini-card:nth-child(3) {
+      top: 58px;
+      left: 32px;
+      border-top: 5px solid var(--gold);
+    }
+
+    .mini-card:nth-child(4) {
+      bottom: 24px;
+      left: 88px;
+      border-top: 5px solid var(--blue);
+    }
+
+    .mini-face {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: #1d2430;
+      color: white;
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .mini-name {
+      margin: 0;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .mini-field {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      margin: 10px 0 22px;
+      padding: 12px;
+      border: 1px solid rgba(29, 36, 48, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(29, 36, 48, 0.08);
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      height: 48px;
+      padding: 0 46px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      outline: 0;
+      background: white;
+      color: var(--ink);
+    }
+
+    .search input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(0, 124, 137, 0.13);
+    }
+
+    .search-mark {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      color: #344054;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: #163840;
+      background: #163840;
+      color: white;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .result-count {
+      color: var(--muted);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .person-card {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
+      min-height: 184px;
+      padding: 16px;
+      border: 1px solid rgba(29, 36, 48, 0.12);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 10px 26px rgba(29, 36, 48, 0.07);
+      cursor: pointer;
+      text-align: right;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .person-card:hover,
+    .person-card:focus {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 34px rgba(29, 36, 48, 0.13);
+      outline: none;
+    }
+
+    .person-card.selected {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 2px var(--accent), 0 14px 30px rgba(29, 36, 48, 0.11);
+    }
+
+    .portrait {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent),
+        var(--accent);
+      color: white;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .card-body {
+      min-width: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(29, 36, 48, 0.07);
+      color: #3b4351;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .person-card h3 {
+      margin: 0;
+      font-size: 1.16rem;
+      line-height: 1.45;
+    }
+
+    .summary {
+      margin: 8px 0 0;
+      color: #4a5566;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .detail {
+      position: sticky;
+      top: 92px;
+      border: 1px solid rgba(29, 36, 48, 0.12);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .detail-top {
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent),
+        var(--detail-color, var(--teal));
+      color: white;
+    }
+
+    .detail-face {
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      margin-bottom: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.68);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.18);
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .detail h2 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .detail-subtitle {
+      margin: 6px 0 0;
+      opacity: 0.92;
+    }
+
+    .detail-body {
+      padding: 20px 22px 22px;
+    }
+
+    .detail-block {
+      margin-bottom: 18px;
+    }
+
+    .detail-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .detail-text {
+      margin: 0;
+      color: #303846;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .empty {
+      display: none;
+      padding: 34px;
+      border: 1px dashed #aeb7c5;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty.visible {
+      display: block;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(29, 36, 48, 0.12);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .detail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        width: min(100% - 22px, 1180px);
+        padding-top: 14px;
+      }
+
+      .hero {
+        padding-top: 14px;
+      }
+
+      .hero-board {
+        min-height: 230px;
+      }
+
+      .mini-card {
+        width: 116px;
+        min-height: 132px;
+        padding: 11px;
+      }
+
+      .mini-card:nth-child(2) {
+        right: 74px;
+      }
+
+      .mini-card:nth-child(4) {
+        left: 34px;
+      }
+
+      .toolbar {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        justify-content: stretch;
+      }
+
+      .filter-btn {
+        flex: 1 1 auto;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .person-card {
+        grid-template-columns: 62px minmax(0, 1fr);
+        min-height: 0;
+      }
+
+      .portrait {
+        width: 62px;
+        height: 62px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="kicker">دانشنامه تصویری نوجوانان</p>
+        <h1 id="page-title">سازندگان ایران</h1>
+        <p class="lead">با چهره‌هایی آشنا شو که ایران را با زبان، دانش، هنر، آموزش و عدالت ساخته‌اند. جست‌وجو کن، فیلتر کن و ببین سهم هر نفر چرا هنوز برای امروز ما مهم است.</p>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <div class="mini-card">
+          <div class="mini-face">ف</div>
+          <p class="mini-name">فردوسی</p>
+          <p class="mini-field">زبان و حافظه فرهنگی</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-face">پ</div>
+          <p class="mini-name">پروین</p>
+          <p class="mini-field">اخلاق و عدالت</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-face">م</div>
+          <p class="mini-name">میرزاخانی</p>
+          <p class="mini-field">تخیل ریاضی</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-face">ا</div>
+          <p class="mini-name">امیرکبیر</p>
+          <p class="mini-field">اصلاح و آموزش</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="ابزار جست‌وجو و فیلتر">
+      <label class="search">
+        <span class="search-mark">⌕</span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="جست‌وجو: زبان، ریاضی، عدالت، آموزش..." aria-label="جست‌وجوی چهره‌ها">
+      </label>
+      <div class="filters" id="filters" aria-label="فیلتر حوزه‌ها"></div>
+    </section>
+
+    <section class="content">
+      <div>
+        <div class="section-head">
+          <h2>گالری چهره‌ها</h2>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+        <div class="grid" id="peopleGrid"></div>
+        <div class="empty" id="emptyState">چیزی پیدا نشد. یک کلیدواژه دیگر امتحان کن یا فیلتر را روی «همه» بگذار.</div>
+      </div>
+
+      <aside class="detail" id="detailPanel" aria-live="polite"></aside>
+    </section>
+
+    <footer>
+      این یک دموی آموزشی با داده‌های نمونه است؛ فهرست نهایی پروژه باید با منبع، بازبینی محتوایی و تنوع بیشتر کامل شود.
+    </footer>
+  </main>
+
+  <script>
+    const people = [
+      {
+        name: "فردوسی",
+        initials: "ف",
+        years: "حدود ۳۲۹ تا ۴۱۶ هجری",
+        field: "ادبیات و زبان",
+        region: "توس",
+        category: "ادبیات",
+        summary: "با شاهنامه، زبان فارسی و حافظه فرهنگی ایرانیان را زنده و نیرومند نگه داشت.",
+        contribution: "فردوسی داستان‌ها، اسطوره‌ها و تاریخ روایی ایران را در قالب شعری بزرگ گرد آورد و به زبان فارسی جایگاهی تازه داد.",
+        today: "برای نوجوان امروز یادآور این است که زبان فقط ابزار حرف زدن نیست؛ خانه حافظه، تخیل و هویت جمعی است.",
+        tags: ["زبان", "شاهنامه", "حافظه", "هویت", "شعر"],
+        color: "#007c89"
+      },
+      {
+        name: "ابن‌سینا",
+        initials: "س",
+        years: "۳۷۰ تا ۴۲۸ هجری",
+        field: "پزشکی و فلسفه",
+        region: "بخارا، همدان",
+        category: "دانش",
+        summary: "پزشک و فیلسوفی که پرسیدن، نظم فکری و دانش‌ورزی را به هم پیوند داد.",
+        contribution: "آثار او در پزشکی و فلسفه برای قرن‌ها در جهان اسلام و اروپا خوانده شد و الگویی از فکر دقیق ساخت.",
+        today: "نشان می‌دهد ذهن کنجکاو می‌تواند میان رشته‌ها پل بزند؛ از بدن انسان تا منطق و معنا.",
+        tags: ["پزشکی", "فلسفه", "عقل", "دانش", "پرسش"],
+        color: "#315fbe"
+      },
+      {
+        name: "زکریای رازی",
+        initials: "ر",
+        years: "۲۵۱ تا ۳۱۳ هجری",
+        field: "پزشکی و شیمی",
+        region: "ری",
+        category: "دانش",
+        summary: "دانشمندی تجربه‌گرا که مشاهده و آزمون را جدی گرفت.",
+        contribution: "رازی در پزشکی، داروشناسی و شیمی روش مشاهده و تجربه را به کار گرفت و درباره بیماری‌ها دقیق نوشت.",
+        today: "برای امروز مهم است چون یادمان می‌دهد ادعاها را باید با تجربه، دلیل و شواهد سنجید.",
+        tags: ["تجربه", "پزشکی", "شیمی", "شواهد", "آزمون"],
+        color: "#2f7d50"
+      },
+      {
+        name: "خواجه نصیرالدین طوسی",
+        initials: "ط",
+        years: "۵۹۷ تا ۶۷۲ هجری",
+        field: "ریاضی، نجوم و نهادسازی",
+        region: "توس، مراغه",
+        category: "دانش",
+        summary: "دانش را از کتاب به نهاد علمی رساند و رصدخانه مراغه را به مرکز پژوهش تبدیل کرد.",
+        contribution: "در ریاضی، نجوم و فلسفه اثر گذاشت و با سازمان دادن رصدخانه مراغه به کار گروهی علمی شکل داد.",
+        today: "اهمیت او در این است که علم فقط استعداد فردی نیست؛ به نهاد، ابزار، همکاری و استمرار نیاز دارد.",
+        tags: ["نجوم", "ریاضی", "رصدخانه", "نهاد", "همکاری"],
+        color: "#6f55b5"
+      },
+      {
+        name: "امیرکبیر",
+        initials: "ا",
+        years: "۱۲۲۲ تا ۱۲۶۸ هجری",
+        field: "اصلاحات و آموزش",
+        region: "فراهان، تهران",
+        category: "اصلاحات",
+        summary: "اصلاح‌گری که آموزش نو، نظم اداری و مسئولیت عمومی را جدی گرفت.",
+        contribution: "با راه‌اندازی دارالفنون، اصلاح امور اداری و توجه به دانش کاربردی، تصویری تازه از دولت مسئول ساخت.",
+        today: "برای امروز یادآور این است که پیشرفت به آموزش باکیفیت، مدیریت پاک و تصمیم‌های شجاعانه نیاز دارد.",
+        tags: ["دارالفنون", "آموزش", "اصلاح", "دولت", "مسئولیت"],
+        color: "#c43d5b"
+      },
+      {
+        name: "پروین اعتصامی",
+        initials: "پ",
+        years: "۱۲۸۵ تا ۱۳۲۰ خورشیدی",
+        field: "شعر و اخلاق اجتماعی",
+        region: "تبریز، تهران",
+        category: "ادبیات",
+        summary: "با شعرهای گفت‌وگومحور، صدای عدالت، اخلاق و توجه به فرودستان شد.",
+        contribution: "پروین مفاهیم اخلاقی و اجتماعی را در شعرهایی روشن و داستانی بیان کرد و به زبان ساده پرسش‌های جدی ساخت.",
+        today: "شعر او به نوجوان نشان می‌دهد ادبیات می‌تواند درباره عدالت، فقر و مسئولیت اجتماعی حرف بزند.",
+        tags: ["شعر", "عدالت", "اخلاق", "گفت‌وگو", "جامعه"],
+        color: "#b0447a"
+      },
+      {
+        name: "بی‌بی خانم استرآبادی",
+        initials: "ب",
+        years: "۱۲۳۶ تا ۱۳۰۰ خورشیدی",
+        field: "آموزش و حقوق زنان",
+        region: "استرآباد، تهران",
+        category: "آموزش",
+        summary: "از پیشگامان آموزش دختران و نقد نگاه‌های نابرابر در جامعه ایران بود.",
+        contribution: "با نوشتن و مدرسه‌داری، از حق آموزش دختران دفاع کرد و به گفت‌وگوی اجتماعی درباره برابری نیرو داد.",
+        today: "اهمیت او در یادآوری این نکته است که دسترسی به آموزش می‌تواند آینده یک نسل را تغییر دهد.",
+        tags: ["آموزش", "دختران", "برابری", "مدرسه", "حقوق اجتماعی"],
+        color: "#d07a18"
+      },
+      {
+        name: "کمال‌الملک",
+        initials: "ک",
+        years: "۱۲۲۴ تا ۱۳۱۹ خورشیدی",
+        field: "نقاشی و آموزش هنر",
+        region: "کاشان، تهران",
+        category: "هنر",
+        summary: "نگاه دقیق به واقعیت و آموزش منظم هنر تصویری را در ایران تقویت کرد.",
+        contribution: "با آثار واقع‌گرا و تلاش برای آموزش هنر، نسل تازه‌ای از نقاشان و نگاه بصری تربیت کرد.",
+        today: "برای امروز مهم است چون دیدن دقیق جهان، پایه خلاقیت، طراحی و روایت تصویری است.",
+        tags: ["نقاشی", "هنر", "دیدن", "آموزش", "تصویر"],
+        color: "#8a5a2b"
+      },
+      {
+        name: "سیمین دانشور",
+        initials: "د",
+        years: "۱۳۰۰ تا ۱۳۹۰ خورشیدی",
+        field: "داستان‌نویسی",
+        region: "شیراز، تهران",
+        category: "ادبیات",
+        summary: "با رمان و داستان، زندگی ایرانی و صدای زنان را در ادبیات مدرن پررنگ کرد.",
+        contribution: "او از نخستین زنان رمان‌نویس برجسته ایران بود و در آثارش جامعه، خانواده و انتخاب‌های انسانی را روایت کرد.",
+        today: "به نوجوان نشان می‌دهد داستان می‌تواند تجربه‌های پنهان جامعه را دیدنی و قابل گفت‌وگو کند.",
+        tags: ["رمان", "داستان", "زنان", "جامعه", "روایت"],
+        color: "#4d7c8a"
+      },
+      {
+        name: "مریم میرزاخانی",
+        initials: "م",
+        years: "۱۳۵۶ تا ۱۳۹۶ خورشیدی",
+        field: "ریاضیات",
+        region: "تهران، جهان",
+        category: "دانش",
+        summary: "ریاضی‌دانی که با تخیل، پشتکار و حل مسئله مرزهای هندسه را گسترش داد.",
+        contribution: "او نخستین زن برنده مدال فیلدز شد و در هندسه و سامانه‌های دینامیکی دستاوردهای مهمی داشت.",
+        today: "برای نوجوان امروز نماد این است که علم با خیال‌پردازی جدی، تمرین طولانی و جسارت پرسیدن پیش می‌رود.",
+        tags: ["ریاضی", "هندسه", "تخیل", "پشتکار", "حل مسئله"],
+        color: "#2f6f6b"
+      }
+    ];
+
+    const filters = ["همه", "ادبیات", "دانش", "اصلاحات", "آموزش", "هنر"];
+    let activeFilter = "همه";
+    let selectedName = people[0].name;
+
+    const searchInput = document.getElementById("searchInput");
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("peopleGrid");
+    const detailEl = document.getElementById("detailPanel");
+    const countEl = document.getElementById("resultCount");
+    const emptyEl = document.getElementById("emptyState");
+
+    function normalize(text) {
+      return String(text)
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/[‌\u200c]/g, " ")
+        .toLowerCase()
+        .trim();
+    }
+
+    function searchableText(person) {
+      return normalize([
+        person.name,
+        person.years,
+        person.field,
+        person.region,
+        person.category,
+        person.summary,
+        person.contribution,
+        person.today,
+        person.tags.join(" ")
+      ].join(" "));
+    }
+
+    function getVisiblePeople() {
+      const query = normalize(searchInput.value);
+      return people.filter((person) => {
+        const matchesFilter = activeFilter === "همه" || person.category === activeFilter;
+        const matchesSearch = !query || searchableText(person).includes(query);
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = filters.map((filter) => {
+        const active = filter === activeFilter ? " active" : "";
+        return `<button class="filter-btn${active}" type="button" data-filter="${filter}" aria-pressed="${filter === activeFilter}">${filter}</button>`;
+      }).join("");
+    }
+
+    function renderGrid() {
+      const visible = getVisiblePeople();
+      if (!visible.some((person) => person.name === selectedName) && visible.length > 0) {
+        selectedName = visible[0].name;
+      }
+
+      gridEl.innerHTML = visible.map((person) => {
+        const selected = person.name === selectedName ? " selected" : "";
+        const tags = [person.field, person.region].map((tag) => `<span class="chip">${tag}</span>`).join("");
+        return `
+          <article class="person-card${selected}" role="button" tabindex="0" data-name="${person.name}" style="--accent:${person.color}" aria-label="نمایش جزئیات ${person.name}">
+            <span class="portrait" aria-hidden="true">${person.initials}</span>
+            <span class="card-body">
+              <span class="meta">${tags}</span>
+              <h3>${person.name}</h3>
+              <p class="summary">${person.summary}</p>
+            </span>
+          </article>
+        `;
+      }).join("");
+
+      countEl.textContent = `${visible.length} چهره`;
+      emptyEl.classList.toggle("visible", visible.length === 0);
+      renderDetail(visible);
+    }
+
+    function renderDetail(visiblePeople) {
+      const selected = people.find((person) => person.name === selectedName) || visiblePeople[0] || people[0];
+      if (!selected || visiblePeople.length === 0) {
+        detailEl.innerHTML = `
+          <div class="detail-body">
+            <p class="detail-text">برای دیدن جزئیات، جست‌وجو را تغییر بده یا یک فیلتر دیگر انتخاب کن.</p>
+          </div>
+        `;
+        return;
+      }
+
+      detailEl.style.setProperty("--detail-color", selected.color);
+      detailEl.innerHTML = `
+        <div class="detail-top">
+          <div class="detail-face" aria-hidden="true">${selected.initials}</div>
+          <h2>${selected.name}</h2>
+          <p class="detail-subtitle">${selected.field} | ${selected.years}</p>
+        </div>
+        <div class="detail-body">
+          <div class="detail-block">
+            <p class="detail-label">چه کرد؟</p>
+            <p class="detail-text">${selected.contribution}</p>
+          </div>
+          <div class="detail-block">
+            <p class="detail-label">چرا امروز مهم است؟</p>
+            <p class="detail-text">${selected.today}</p>
+          </div>
+          <div class="detail-block">
+            <p class="detail-label">کلیدواژه‌ها</p>
+            <div class="tag-row">${selected.tags.map((tag) => `<span class="chip">${tag}</span>`).join("")}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    filtersEl.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      renderFilters();
+      renderGrid();
+    });
+
+    gridEl.addEventListener("click", (event) => {
+      const card = event.target.closest(".person-card");
+      if (!card) return;
+      selectedName = card.dataset.name;
+      renderGrid();
+    });
+
+    gridEl.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const card = event.target.closest(".person-card");
+      if (!card) return;
+      event.preventDefault();
+      selectedName = card.dataset.name;
+      renderGrid();
+    });
+
+    searchInput.addEventListener("input", renderGrid);
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
